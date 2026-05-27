@@ -1,0 +1,47 @@
+{
+  "uid": "ddb5f8bd-b979-5f86-b089-df64ee76176a-b",
+  "type": "app",
+  "config": {
+    "name": "SMS By ZuperApps",
+    "distribution": "marketplace",
+    "logo": "/app/app-logo.png",
+    "auth": {
+      "type": "oauth",
+      "redirectUrls": [
+        "https://dev-marketplace.zuperapps.com/marketplace/apps",
+        "http://localhost:8080/marketplace/apps",
+        "https://marketplace.zuperapps.com/marketplace/apps",
+        "https://dev-api.zuperapps.com/api/v1/hubspot/callback"
+      ],
+      "requiredScopes": [
+        "oauth",
+        "crm.objects.contacts.read",
+        "crm.objects.companies.read",
+        "crm.objects.deals.read",
+        "timeline",
+        "crm.schemas.custom.read",
+        "crm.objects.custom.read",
+        "automation"
+      ],
+      "optionalScopes": [],
+      "conditionallyRequiredScopes": []
+    },
+    "description": "SMS By ZuperApps, allows you to send SMS messages through Aircall from your HubSpot account. Connect your own Aircall account to send out messages internationally  Automatically & triggered SMS messages using workflows.",
+    "permittedUrls": {
+      "fetch": [
+        "https://d12lx33fnww84r.cloudfront.net/api/v1/hubspot/provider/numbers",
+        "https://d12lx33fnww84r.cloudfront.net",
+        "https://d12lx33fnww84r.cloudfront.net/api/v1/hubspot/schedule/cancel",
+        "https://dev-api.zuperapps.com"
+      ],
+      "iframe": [],
+      "img": []
+    },
+    "support": {
+      "supportEmail": "hello@zuperapps.com",
+      "supportPhone": "+919629891965",
+      "documentationUrl": "https://www.zuperapps.com/aircall-setup-page",
+      "supportUrl": "https://meetings.hubspot.com/zuperapps-media"
+    }
+  }
+}

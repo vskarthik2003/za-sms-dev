@@ -1,0 +1,11 @@
+{
+  "type": "card",
+  "uid": "228e5f74-c85e-59ca-a1fd-b9fc12fba352",
+  "config": {
+    "name": "SMS",
+    "description": "SMS by ZuperApps lets you send, receive, and automate SMS messages using HubSpot workflow with your Aircall account.",
+    "location": "crm.record.tab",
+    "entrypoint": "/app/cards/SendMessage.tsx",
+    "objectTypes": ["contacts", "companies", "deals"]
+  }
+}
