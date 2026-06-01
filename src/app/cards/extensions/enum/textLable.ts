@@ -12,6 +12,8 @@ export enum TextLabel {
   actions = "actions",
   from = "From Number",
   timeZone = "Timezone",
+  COMPANY = "COMPANY",
+  DEAL = "DEAL",
 }
 
 export enum placeholder {

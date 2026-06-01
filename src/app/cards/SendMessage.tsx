@@ -66,6 +66,8 @@ export function Messenger({ context, actions }: any) {
   const [messageError, setMessageError] = useState<{ message: boolean }>({
     message: false,
   });
+  const objectType = context?.crm?.objectTypeId;
+
   useEffect(() => {
     actions
       .fetchCrmObjectProperties(FETCHOBJ)
@@ -258,6 +260,19 @@ export function Messenger({ context, actions }: any) {
     fetchAssociationProperties?.isLoading,
     selectedAction,
   ]);
+  
+  const getObjectType = () => {
+    switch (objectType) {
+      case "0-1":
+        return TextLabel.CONTACT;
+      case "0-2":
+        return TextLabel.COMPANY;
+      case "0-3":
+        return TextLabel.DEAL;
+      default:
+        return TextLabel.CONTACT;
+    }
+  };
 
   const handleSend = async () => {
     const uuid = uuidv1();
@@ -281,7 +296,7 @@ export function Messenger({ context, actions }: any) {
     const payload = buildPayload({
       portalId,
       objectId,
-      objectType: TextLabel.CONTACT,
+      objectType: getObjectType(),
       email,
       phoneNumber,
       message: userMessage,
@@ -348,7 +363,7 @@ export function Messenger({ context, actions }: any) {
     const payload = buildPayload({
       portalId,
       objectId,
-      objectType: TextLabel.CONTACT,
+      objectType: getObjectType(),
       email,
       phoneNumber,
       message: userMessage,
