@@ -66,9 +66,13 @@ export function Messenger({ context, actions }: any) {
   const [messageError, setMessageError] = useState<{ message: boolean }>({
     message: false,
   });
+  const [crmOwnerName, setCrmOwnerName] = useState<string>("");
   const objectType = context?.crm?.objectTypeId;
 
   useEffect(() => {
+    setCrmOwnerName(
+      context?.user?.firstName + " " + context?.user?.lastName || "",
+    );
     actions
       .fetchCrmObjectProperties(FETCHOBJ)
       .then((properties: ContactInfo) => {
@@ -162,12 +166,7 @@ export function Messenger({ context, actions }: any) {
       const { objectId } = context.crm;
       const portalId = context.portal.id;
 
-      await getLogs(
-        portalId,
-        objectId,
-        currentPage,
-        perPage,
-      );
+      await getLogs(portalId, objectId, currentPage, perPage);
 
       setIsFetching(false);
     }
@@ -260,7 +259,7 @@ export function Messenger({ context, actions }: any) {
     fetchAssociationProperties?.isLoading,
     selectedAction,
   ]);
-  
+
   const getObjectType = () => {
     switch (objectType) {
       case "0-1":
@@ -336,12 +335,7 @@ export function Messenger({ context, actions }: any) {
     setCurrentPage(page);
 
     if (context.crm && context.portal?.id) {
-      getLogs(
-        context?.portal?.id,
-        context?.crm?.objectId,
-        page,
-        perPage,
-      );
+      getLogs(context?.portal?.id, context?.crm?.objectId, page, perPage);
     }
   };
 
@@ -442,6 +436,7 @@ export function Messenger({ context, actions }: any) {
         {
           label: response.data,
           value: response.data,
+          name: response.data,
         },
       ];
     } else {
@@ -449,6 +444,7 @@ export function Messenger({ context, actions }: any) {
       fromContactOptions = response?.data?.map((contact: any) => ({
         label: `${contact.digits} (${contact.name})`,
         value: contact.digits,
+        name: contact.name,
       }));
     }
     setFromContact(fromContactOptions);
@@ -500,6 +496,11 @@ export function Messenger({ context, actions }: any) {
     fetchAndSetMessages();
   };
 
+  const receiverName = (phoneNumber: string) => {
+    const contact = contacts.find((c) => c.value === phoneNumber);
+    return contact ? contact.label : phoneNumber;
+  };
+
   return (
     <Tile compact>
       <Tabs
@@ -539,7 +540,11 @@ export function Messenger({ context, actions }: any) {
           />
           <Spacing />
           <Spacing />
-          <MessageArea messages={messages} />
+          <MessageArea
+            messages={messages}
+            crmOwnerName={crmOwnerName}
+            receiverName={receiverName}
+          />
           <Spacing />
           <Spacing />
           <MessageInputBox

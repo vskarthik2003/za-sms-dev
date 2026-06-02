@@ -26,8 +26,12 @@ export interface ChatMessage {
   };
   __v?: number;
   client_message_id?:string;
+  toPhoneNumber?: string;
+  fromPhoneNumber?: string;
 }
 
 export interface MessageAreaProps {
   messages: ChatMessage[];
+  crmOwnerName?: string;
+  receiverName?: (val: string) => string;
 }
